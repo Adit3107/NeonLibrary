@@ -6,8 +6,7 @@ import { AppLayout } from "@/components/layout/app-layout";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { BookUp, Bot } from "lucide-react";
-import { SuggestSimilarBooks } from "@/components/suggest-similar-books";
+import { BookUp } from "lucide-react";
 import type { Book as BookType } from "@/lib/types";
 
 export function generateStaticParams() {
@@ -49,7 +48,6 @@ export default function BookDetailPage({ params }: { params: { id: string } }) {
                 <BookUp className="mr-2 h-5 w-5" />
                 Borrow Book
               </Button>
-              <SuggestSimilarBooks book={book as BookType} />
             </div>
             <div className="prose prose-lg dark:prose-invert max-w-none">
               <h2 className="font-headline">Description</h2>
