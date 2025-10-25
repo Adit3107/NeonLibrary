@@ -4,6 +4,8 @@ export type User = {
   name: string;
   email: string;
   avatarUrl: string;
+  phone?: string;
+  address?: string;
   role: 'admin' | 'user';
 };
 

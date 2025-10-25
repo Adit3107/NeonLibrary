@@ -4,7 +4,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Book, Shield, LayoutDashboard, Settings, LogOut } from "lucide-react";
+import { Book, Shield, LayoutDashboard, Settings, LogOut, User as UserIcon, History } from "lucide-react";
 import { Logo, CollapsedLogo } from "@/app/logo";
 import {
   Sidebar,
@@ -28,6 +28,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { state } = useSidebar();
   
+  const isUser = currentUser.role === 'user';
+  const isAdmin = currentUser.role === 'admin';
+
   return (
     <div className="flex min-h-screen">
       <Sidebar>
@@ -36,44 +39,74 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === "/"}
-                tooltip="Catalog"
-              >
-                <Link href="/">
-                  <Book />
-                  <span>Book Catalog</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname.startsWith("/dashboard")}
-                tooltip="Dashboard"
-              >
-                <Link href="/dashboard">
-                  <LayoutDashboard />
-                  <span>My Dashboard</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-
-            {currentUser.role === 'admin' && (
-               <SidebarMenuItem>
+            {isUser && (
+              <>
+                <SidebarMenuItem>
                   <SidebarMenuButton
-                  asChild
-                  isActive={pathname.startsWith("/admin")}
-                  tooltip="Admin"
+                    asChild
+                    isActive={pathname === "/"}
+                    tooltip="Catalog"
                   >
-                  <Link href="/admin">
-                      <Shield />
-                      <span>Admin Panel</span>
-                  </Link>
+                    <Link href="/">
+                      <Book />
+                      <span>Book Catalog</span>
+                    </Link>
                   </SidebarMenuButton>
-              </SidebarMenuItem>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname.startsWith("/history")}
+                    tooltip="History"
+                  >
+                    <Link href="/history">
+                      <History />
+                      <span>My History</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname.startsWith("/profile")}
+                    tooltip="Profile"
+                  >
+                    <Link href="/profile">
+                      <UserIcon />
+                      <span>My Profile</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </>
+            )}
+
+            {isAdmin && (
+              <>
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname.startsWith("/dashboard")}
+                    tooltip="Dashboard"
+                  >
+                    <Link href="/dashboard">
+                      <LayoutDashboard />
+                      <span>My Dashboard</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton
+                    asChild
+                    isActive={pathname.startsWith("/admin")}
+                    tooltip="Admin"
+                    >
+                    <Link href="/admin">
+                        <Shield />
+                        <span>Admin Panel</span>
+                    </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+              </>
             )}
           </SidebarMenu>
         </SidebarContent>

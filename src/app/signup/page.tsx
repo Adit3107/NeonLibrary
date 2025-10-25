@@ -11,6 +11,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/app/logo";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function SignupPage() {
   return (
@@ -39,6 +40,14 @@ export default function SignupPage() {
                 placeholder="m@example.com"
                 required
               />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="phone">Phone Number</Label>
+              <Input id="phone" placeholder="+1 234 567 890" required />
+            </div>
+             <div className="grid gap-2">
+              <Label htmlFor="address">Address</Label>
+              <Textarea id="address" placeholder="123 Bookworm Lane, Readville, USA" required />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="password">Password</Label>

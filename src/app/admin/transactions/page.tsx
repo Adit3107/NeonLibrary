@@ -26,6 +26,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import type { DateRange } from "react-day-picker";
+import { Input } from "@/components/ui/input";
 
 export default function AdminTransactionsPage() {
     const [date, setDate] = React.useState<DateRange | undefined>();
@@ -70,7 +71,7 @@ export default function AdminTransactionsPage() {
                             format(date.from, "LLL dd, y")
                         )
                         ) : (
-                        <span>Pick a date</span>
+                        <span>Pick a start date</span>
                         )}
                     </Button>
                     </PopoverTrigger>
@@ -85,6 +86,7 @@ export default function AdminTransactionsPage() {
                     />
                     </PopoverContent>
                 </Popover>
+                <Input placeholder="Domain (optional)" className="w-[200px]" />
                 <Button>
                     <Filter className="mr-2 h-4 w-4" />
                     Apply Filters
