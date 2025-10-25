@@ -5,12 +5,14 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/app/logo";
+import { Separator } from "@/components/ui/separator";
 
 export default function LoginPage() {
   return (
@@ -62,6 +64,16 @@ export default function LoginPage() {
             </Link>
           </div>
         </CardContent>
+        <CardFooter>
+          <div className="text-xs text-muted-foreground w-full">
+            <Separator className="my-4" />
+            <div className="space-y-2">
+                <p className="font-bold">Demo Credentials:</p>
+                <p><strong>Admin:</strong> admin@neonlibrary.com / password</p>
+                <p><strong>User:</strong> jane.doe@example.com / password</p>
+            </div>
+          </div>
+        </CardFooter>
       </Card>
     </div>
   );
