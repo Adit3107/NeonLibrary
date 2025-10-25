@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "cover_1",
+      "description": "Book cover for a sci-fi novel",
+      "imageUrl": "https://images.unsplash.com/photo-1628498188904-036f5e25e93e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzcGFjZSUyMHN0YXJzfGVufDB8fHx8MTc2MTMyMjkyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "space stars"
+    },
+    {
+      "id": "cover_2",
+      "description": "Book cover for a fantasy novel",
+      "imageUrl": "https://images.unsplash.com/photo-1514539079130-25950c84af65?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmYW50YXN5JTIwbGFuZHNjYXBlfGVufDB8fHx8MTc2MTM3MDcyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fantasy landscape"
+    },
+    {
+      "id": "cover_3",
+      "description": "Book cover for a history book",
+      "imageUrl": "https://images.unsplash.com/photo-1596195985766-ed92f3ec64eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhbmNpZW50JTIwbWFwfGVufDB8fHx8MTc2MTQwODM4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ancient map"
+    },
+    {
+      "id": "cover_4",
+      "description": "Book cover for a programming book",
+      "imageUrl": "https://images.unsplash.com/photo-1669023414162-8b0573b9c6b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb2RlJTIwY29tcHV0ZXJ8ZW58MHx8fHwxNzYxMzk1MDUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "code computer"
+    },
+    {
+      "id": "cover_5",
+      "description": "Book cover for a mystery novel",
+      "imageUrl": "https://images.unsplash.com/photo-1497216429614-5bd7dbd9fc48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmb2dneSUyMG5pZ2h0fGVufDB8fHx8MTc2MTQyMTM3Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "foggy night"
+    },
+    {
+      "id": "cover_6",
+      "description": "Book cover for a biography",
+      "imageUrl": "https://images.unsplash.com/photo-1561740303-a0fd9fabc646?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwb3J0cmFpdCUyMHBlcnNvbnxlbnwwfHx8fDE3NjEzNzMxMjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "portrait person"
+    },
+    {
+      "id": "cover_7",
+      "description": "Book cover for a romance novel",
+      "imageUrl": "https://images.unsplash.com/photo-1575388104683-e076ee9ccaa0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3VwbGUlMjBzdW5zZXR8ZW58MHx8fHwxNzYxNDE3ODg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "couple sunset"
+    },
+    {
+      "id": "cover_8",
+      "description": "Book cover for a thriller",
+      "imageUrl": "https://images.unsplash.com/photo-1675430422951-593ece599ec2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkYXJrJTIwYWxsZXl8ZW58MHx8fHwxNzYxNDExNDQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dark alley"
+    },
+    {
+      "id": "cover_9",
+      "description": "Book cover for a cookbook",
+      "imageUrl": "https://images.unsplash.com/photo-1618666185561-baed3459ff18?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Zm9vZCUyMGRpc2h8ZW58MHx8fHwxNzYxNDE5NDYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food dish"
+    },
+    {
+      "id": "cover_10",
+      "description": "Book cover for a travel guide",
+      "imageUrl": "https://images.unsplash.com/photo-1612676239016-41e2c92b8e06?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb3VudGFpbiUyMGxhbmRzY2FwZXxlbnwwfHx8fDE3NjEzNDA3NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mountain landscape"
+    },
+    {
+      "id": "cover_11",
+      "description": "Book cover for a children's book",
+      "imageUrl": "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjdXRlJTIwYW5pbWFsfGVufDB8fHx8MTc2MTM1MTQ1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cute animal"
+    },
+    {
+      "id": "cover_12",
+      "description": "Book cover for a self-help book",
+      "imageUrl": "https://images.unsplash.com/photo-1761107828991-f3bf76086a99?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjYWxtJTIwc2VyZW5lfGVufDB8fHx8MTc2MTM5NzEwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calm serene"
+    }
+  ]
 }
