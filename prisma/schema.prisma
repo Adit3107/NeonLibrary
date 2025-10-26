@@ -1,0 +1,59 @@
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  name        String
+  password    String
+  phone       String?
+  address     String?
+  role        Role     @default(USER)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  Transaction Transaction[]
+}
+
+model Book {
+  id          String   @id @default(cuid())
+  title       String
+  author      String
+  domain      String
+  isbn        String   @unique
+  pub_date    DateTime
+  quantity    Int
+  description String   @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  Transaction Transaction[]
+}
+
+model Transaction {
+  id        String          @id @default(cuid())
+  book      Book            @relation(fields: [bookId], references: [id])
+  bookId    String
+  user      User            @relation(fields: [userId], references: [id])
+  userId    String
+  type      TransactionType
+  date      DateTime        @default(now())
+  dueDate   DateTime?
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum TransactionType {
+  BORROW
+  RETURN
+}

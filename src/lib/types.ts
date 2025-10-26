@@ -3,10 +3,10 @@ export type User = {
   id: string;
   name: string;
   email: string;
-  avatarUrl: string;
+  avatarUrl?: string;
   phone?: string;
   address?: string;
-  role: 'admin' | 'user';
+  role: 'ADMIN' | 'USER';
 };
 
 export type Book = {
@@ -15,17 +15,18 @@ export type Book = {
   author: string;
   domain: string;
   isbn: string;
+  pub_date: Date;
   description: string;
-  coverUrl: string;
-  coverHint: string;
-  stock: number;
+  quantity: number;
+  coverUrl?: string;
+  coverHint?: string;
 };
 
 export type Transaction = {
   id: string;
   bookId: string;
   userId: string;
-  type: 'borrow' | 'return';
+  type: 'BORROW' | 'RETURN';
   date: Date;
   dueDate?: Date;
 };

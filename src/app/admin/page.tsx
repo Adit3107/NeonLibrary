@@ -1,4 +1,5 @@
 
+'use client';
 import { AppLayout } from "@/components/layout/app-layout";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,15 +9,29 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { books, users, transactions } from "@/lib/data";
 import { ArrowUpRight, Book, Users, ArrowRightLeft } from "lucide-react";
 import Link from 'next/link';
+import { useEffect, useState } from "react";
 
 export default function AdminDashboardPage() {
-    const totalBooks = books.length;
-    const totalUsers = users.length;
-    const totalTransactions = transactions.length;
-    const availableStock = books.reduce((acc, book) => acc + book.stock, 0);
+    const [stats, setStats] = useState({
+        totalBooks: 0,
+        totalUsers: 0,
+        totalTransactions: 0,
+        availableStock: 0,
+    });
+
+    // In a real app, you would fetch this data from an API
+    useEffect(() => {
+        // Mock data for now, will be replaced with API calls
+        setStats({
+            totalBooks: 5000,
+            totalUsers: 1000,
+            totalTransactions: 150, // Mocked
+            availableStock: 45000, // Mocked
+        });
+    }, []);
+
 
   return (
     <AppLayout>
@@ -35,8 +50,8 @@ export default function AdminDashboardPage() {
               <Book className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{totalBooks}</div>
-              <p className="text-xs text-muted-foreground">{availableStock} in stock</p>
+              <div className="text-2xl font-bold">{stats.totalBooks}</div>
+              <p className="text-xs text-muted-foreground">{stats.availableStock} in stock</p>
             </CardContent>
           </Card>
            <Card>
@@ -45,7 +60,7 @@ export default function AdminDashboardPage() {
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{totalUsers}</div>
+              <div className="text-2xl font-bold">{stats.totalUsers}</div>
                <p className="text-xs text-muted-foreground">2 new users this month</p>
             </CardContent>
           </Card>
@@ -55,7 +70,7 @@ export default function AdminDashboardPage() {
               <ArrowRightLeft className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{totalTransactions}</div>
+              <div className="text-2xl font-bold">{stats.totalTransactions}</div>
               <p className="text-xs text-muted-foreground">10 in the last 7 days</p>
             </CardContent>
           </Card>

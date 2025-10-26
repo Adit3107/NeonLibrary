@@ -19,17 +19,37 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { UserNav } from "./user-nav";
-import { users } from "@/lib/data";
-
-// Mock current user - in a real app, this would come from an auth context
-const currentUser = users[0]; // The Admin User
+import { getAuth } from "@/lib/auth";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { state } = useSidebar();
   
-  const isUser = currentUser.role === 'user';
-  const isAdmin = currentUser.role === 'admin';
+  // This is a client component, but we can't use `getAuth` directly in event handlers.
+  // So we'll call it once here. In a real app, this would likely come from a client-side context/store
+  // that is initialized from the server.
+  const [currentUser, setCurrentUser] = React.useState<any>(null);
+
+  React.useEffect(() => {
+    // Since getAuth uses cookies(), it can only be used in Server Components.
+    // A proper solution would be to have an API route to get the session
+    // and call it here. For now, we'll parse the cookie on the client.
+    const getClientAuth = () => {
+      const token = document.cookie.split('; ').find(row => row.startsWith('token='));
+      if (!token) return null;
+      try {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        return payload;
+      } catch (e) {
+        return null;
+      }
+    };
+    setCurrentUser(getClientAuth());
+  }, []);
+
+
+  const isUser = currentUser?.role === 'USER';
+  const isAdmin = currentUser?.role === 'ADMIN';
 
   return (
     <div className="flex min-h-screen">
@@ -56,12 +76,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                  <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
-                    isActive={pathname.startsWith("/history")}
-                    tooltip="History"
+                    isActive={pathname.startsWith("/dashboard")}
+                    tooltip="Dashboard"
                   >
-                    <Link href="/history">
+                    <Link href="/dashboard">
                       <History />
-                      <span>My History</span>
+                      <span>My Dashboard</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -85,18 +105,6 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
-                    isActive={pathname.startsWith("/dashboard")}
-                    tooltip="Dashboard"
-                  >
-                    <Link href="/dashboard">
-                      <LayoutDashboard />
-                      <span>My Dashboard</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                    <SidebarMenuButton
-                    asChild
                     isActive={pathname.startsWith("/admin")}
                     tooltip="Admin"
                     >
@@ -107,6 +115,22 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
               </>
+            )}
+            
+            {/* Fallback for when user is not yet loaded */}
+            {!currentUser && (
+                 <SidebarMenuItem>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname === "/"}
+                    tooltip="Catalog"
+                  >
+                    <Link href="/">
+                      <Book />
+                      <span>Book Catalog</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
             )}
           </SidebarMenu>
         </SidebarContent>
@@ -135,7 +159,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <header className="flex items-center justify-between mb-8">
           <SidebarTrigger className="md:hidden"/>
           <div className="flex-grow" />
-          <UserNav user={currentUser} />
+          {currentUser && <UserNav user={currentUser} />}
         </header>
         {children}
       </SidebarInset>
